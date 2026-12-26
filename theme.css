@@ -1,0 +1,510 @@
+/*
+ * Miau Apps — Obsidian Theme
+ * Identity: soft pink + lilac + warm neutral
+ * Typography: Quicksand for headings/interface, Nunito for body/editor
+ */
+
+:root {
+  --miau-pink-50: #fff7fb;
+  --miau-pink-100: #ffe9f4;
+  --miau-pink-200: #ffd1e6;
+  --miau-pink-300: #ffafd2;
+  --miau-pink-400: #ff86bd;
+  --miau-pink-500: #f267a6;
+  --miau-pink-600: #dc4e90;
+  --miau-pink-700: #b83d75;
+
+  --miau-lilac-50: #faf8ff;
+  --miau-lilac-100: #f1ecff;
+  --miau-lilac-200: #e2d8ff;
+  --miau-lilac-300: #c9b7ff;
+  --miau-lilac-400: #ad93ff;
+  --miau-lilac-500: #8e72e8;
+  --miau-lilac-600: #755bc7;
+
+  --miau-cream: #fffdf9;
+  --miau-text: #4b4452;
+  --miau-muted: #817889;
+  --miau-border: rgba(178, 149, 177, 0.28);
+  --miau-shadow: 0 8px 26px rgba(112, 75, 112, 0.10);
+
+  --font-text: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-interface: "Quicksand", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-monospace: "JetBrains Mono", "Fira Code", monospace;
+  --font-heading: "Quicksand", "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 22px;
+}
+
+/* ---------- LIGHT ---------- */
+.theme-light {
+  --background-primary: var(--miau-cream);
+  --background-primary-alt: #fff9fc;
+  --background-secondary: #fff5fa;
+  --background-secondary-alt: #fdf0f7;
+
+  --text-normal: var(--miau-text);
+  --text-muted: var(--miau-muted);
+  --text-faint: #aaa0ae;
+  --text-on-accent: #ffffff;
+
+  --interactive-normal: #fff8fb;
+  --interactive-hover: #ffe9f4;
+  --interactive-accent: var(--miau-pink-500);
+  --interactive-accent-hover: var(--miau-pink-600);
+
+  --background-modifier-border: var(--miau-border);
+  --background-modifier-border-hover: rgba(242, 103, 166, 0.45);
+  --background-modifier-hover: rgba(242, 103, 166, 0.08);
+  --background-modifier-success: #e5f6ed;
+  --background-modifier-error: #ffe6ed;
+  --background-modifier-message: #f2ecff;
+
+  --text-accent: var(--miau-pink-600);
+  --text-accent-hover: var(--miau-pink-700);
+  --link-color: var(--miau-pink-600);
+  --link-color-hover: var(--miau-lilac-600);
+
+  --tag-background: var(--miau-pink-100);
+  --tag-color: var(--miau-pink-700);
+  --tag-background-hover: var(--miau-pink-200);
+
+  --code-background: #fbf7ff;
+  --code-normal: #6a4ca2;
+
+  --callout-padding: 0.9rem 1rem;
+}
+
+/* ---------- DARK ---------- */
+.theme-dark {
+  --background-primary: #211e27;
+  --background-primary-alt: #26212d;
+  --background-secondary: #1c1921;
+  --background-secondary-alt: #28222d;
+
+  --text-normal: #f5eef5;
+  --text-muted: #b7aab9;
+  --text-faint: #837784;
+  --text-on-accent: #ffffff;
+
+  --interactive-normal: #2b2530;
+  --interactive-hover: #352a35;
+  --interactive-accent: var(--miau-pink-400);
+  --interactive-accent-hover: var(--miau-pink-300);
+
+  --background-modifier-border: rgba(255, 194, 220, 0.16);
+  --background-modifier-border-hover: rgba(255, 134, 189, 0.36);
+  --background-modifier-hover: rgba(255, 134, 189, 0.08);
+  --background-modifier-success: #203329;
+  --background-modifier-error: #3b2630;
+  --background-modifier-message: #302744;
+
+  --text-accent: var(--miau-pink-300);
+  --text-accent-hover: var(--miau-pink-200);
+  --link-color: var(--miau-pink-300);
+  --link-color-hover: #d8caff;
+
+  --tag-background: rgba(255, 134, 189, 0.12);
+  --tag-color: #ffc7e0;
+  --tag-background-hover: rgba(255, 134, 189, 0.2);
+
+  --code-background: #2a2332;
+  --code-normal: #d7c4ff;
+}
+
+/* ---------- GLOBAL TYPOGRAPHY ---------- */
+body,
+button,
+input,
+textarea,
+select,
+.cm-editor,
+.markdown-preview-view,
+.workspace-leaf-content {
+  font-family: var(--font-text);
+}
+
+body,
+button,
+input,
+textarea,
+select,
+.workspace-tab-header-inner,
+.nav-file-title,
+.nav-folder-title,
+.modal-title,
+.setting-item-name,
+.setting-item-description,
+.menu-item,
+.status-bar-item,
+.view-header-title {
+  font-family: var(--font-interface);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.cm-header-1,
+.cm-header-2,
+.cm-header-3,
+.cm-header-4,
+.cm-header-5,
+.cm-header-6,
+.inline-title,
+.document-search-container .search-result-file-title,
+.view-header-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.inline-title {
+  color: var(--text-normal);
+}
+
+/* ---------- APP SHELL ---------- */
+.workspace,
+.workspace-tabs,
+.workspace-tab-header-container,
+.workspace-ribbon,
+.mod-root .workspace-tab-header-container-inner {
+  background: var(--background-primary);
+}
+
+.workspace-ribbon {
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.workspace-tab-header.is-active {
+  color: var(--miau-pink-600);
+  box-shadow: inset 0 -2px 0 var(--miau-pink-400);
+}
+
+.workspace-tab-header:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- FILE EXPLORER ---------- */
+.nav-header {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  border-radius: var(--radius-s);
+  margin: 1px 4px;
+}
+
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background: var(--background-modifier-hover);
+}
+
+.nav-file-title.is-active {
+  background: var(--miau-pink-100);
+  color: var(--miau-pink-700);
+}
+
+.theme-dark .nav-file-title.is-active {
+  background: rgba(255, 134, 189, 0.12);
+  color: #ffc2de;
+}
+
+.tree-item-icon {
+  color: var(--miau-lilac-500);
+}
+
+/* ---------- EDITOR ---------- */
+.markdown-source-view.mod-cm6 .cm-scroller {
+  padding-top: 18px;
+  padding-bottom: 24px;
+}
+
+.cm-editor .cm-activeLine,
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+  background: rgba(242, 103, 166, 0.035);
+}
+
+.cm-gutters {
+  border-right: none;
+  background: transparent;
+}
+
+.cm-s-obsidian .cm-line,
+.markdown-preview-view {
+  line-height: 1.72;
+}
+
+/* Heading accents */
+.markdown-rendered h1,
+.cm-header-1 { color: var(--miau-pink-600); }
+.markdown-rendered h2,
+.cm-header-2 { color: var(--miau-lilac-600); }
+.markdown-rendered h3,
+.cm-header-3 { color: var(--miau-pink-500); }
+.markdown-rendered h4,
+.cm-header-4 { color: var(--text-normal); }
+
+/* ---------- LINKS / TAGS ---------- */
+a,
+.cm-hmd-internal-link,
+.cm-link,
+.cm-url {
+  transition: color 120ms ease, background 120ms ease;
+}
+
+a:hover,
+.cm-hmd-internal-link:hover {
+  text-decoration: none;
+  color: var(--link-color-hover);
+}
+
+.tag {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  background: var(--tag-background);
+  color: var(--tag-color);
+  font-family: var(--font-interface);
+  font-weight: 650;
+}
+
+.tag:hover {
+  background: var(--tag-background-hover);
+}
+
+/* ---------- CALLOUTS ---------- */
+.callout {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--miau-shadow);
+}
+
+.callout[data-callout="miau"],
+.callout[data-callout="note"] {
+  --callout-color: 242, 103, 166;
+  --callout-icon: lucide-cat;
+}
+
+.callout[data-callout="important"],
+.callout[data-callout="tip"] {
+  --callout-color: 142, 114, 232;
+}
+
+.callout-title {
+  font-family: var(--font-interface);
+  font-weight: 700;
+}
+
+/* ---------- QUOTES / CODE ---------- */
+blockquote {
+  border-left: 3px solid var(--miau-pink-400);
+  background: var(--background-secondary);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 0.65rem 1rem;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--miau-shadow);
+}
+
+.markdown-rendered code:not(pre code) {
+  border-radius: 6px;
+  background: var(--code-background);
+  color: var(--code-normal);
+  padding: 0.08em 0.3em;
+}
+
+/* ---------- SEARCH / PROMPTS / MENUS ---------- */
+.prompt,
+.menu,
+.modal,
+.suggestion-container {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: 0 18px 50px rgba(78, 47, 79, 0.18);
+  overflow: hidden;
+}
+
+.prompt-input,
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary-alt);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus,
+.prompt-input:focus {
+  border-color: var(--miau-pink-400);
+  box-shadow: 0 0 0 3px rgba(242, 103, 166, 0.10);
+}
+
+.menu-item:hover,
+.suggestion-item:hover,
+.suggestion-item.is-selected {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ---------- BUTTONS ---------- */
+.mod-cta,
+button.mod-cta {
+  background: var(--miau-pink-500);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-interface);
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(242, 103, 166, 0.20);
+}
+
+.mod-cta:hover,
+button.mod-cta:hover {
+  background: var(--miau-pink-600);
+}
+
+button:not(.clickable-icon) {
+  border-radius: var(--radius-m);
+  font-family: var(--font-interface);
+  font-weight: 650;
+}
+
+/* ---------- ICONS ---------- */
+.clickable-icon {
+  border-radius: 10px;
+}
+
+.clickable-icon:hover {
+  background: var(--background-modifier-hover);
+  color: var(--miau-pink-500);
+}
+
+/* ---------- PROPERTIES / BASES ---------- */
+.metadata-container,
+.metadata-property,
+.bases-view {
+  border-color: var(--background-modifier-border);
+}
+
+.metadata-property:hover,
+.metadata-property:focus-within {
+  background: var(--background-modifier-hover);
+}
+
+.metadata-property-key,
+.metadata-property-value {
+  font-family: var(--font-interface);
+}
+
+/* ---------- TABLES ---------- */
+.markdown-rendered table {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.markdown-rendered th {
+  background: var(--miau-pink-100);
+  color: var(--miau-pink-700);
+  font-family: var(--font-interface);
+  font-weight: 700;
+}
+
+.theme-dark .markdown-rendered th {
+  background: rgba(255, 134, 189, 0.10);
+  color: #ffc2de;
+}
+
+.markdown-rendered td,
+.markdown-rendered th {
+  border-color: var(--background-modifier-border);
+}
+
+/* ---------- CHECKBOXES ---------- */
+input[type="checkbox"] {
+  border-radius: 5px;
+  border-color: var(--miau-pink-300);
+}
+
+input[type="checkbox"] + label {
+  font-family: var(--font-text);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--miau-pink-500);
+  border-color: var(--miau-pink-500);
+}
+
+/* ---------- SLIDERS ---------- */
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--miau-pink-500);
+}
+
+/* ---------- SCROLLBARS ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 78, 144, 0.22);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 78, 144, 0.36);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ---------- STATUS BAR ---------- */
+.status-bar {
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+/* ---------- SETTINGS ---------- */
+.vertical-tab-header-group-title,
+.setting-item-name {
+  font-weight: 700;
+}
+
+.setting-item {
+  border-top-color: var(--background-modifier-border);
+}
+
+/* ---------- FILE EMBEDS ---------- */
+.internal-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+/* ---------- OPTIONAL MIAU ACCENT ---------- */
+.miau-accent {
+  color: var(--miau-pink-500);
+}
